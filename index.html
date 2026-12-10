@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Impulso Profesional — Plataforma Adaptativa de Talento y Certificaciones</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar directamente al contenido principal</a>
+
+  <!-- ========================================================================
+       1. BARRA SUPERIOR (TOP BAR)
+       ======================================================================== -->
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">IP</div>
+        <div>
+          <h1 class="brand-title">Impulso Profesional</h1>
+          <span class="brand-sub">Desarrollo de Talento, Certificaciones y Empleabilidad</span>
+        </div>
+      </div>
+
+      <!-- Selector de los 3 perfiles objetivo -->
+      <nav aria-label="Selector de perfil profesional">
+        <div class="profile-switcher" role="tablist">
+          <button type="button" class="profile-tab" role="tab" id="tab-student" aria-selected="true" data-profile="student">
+            🎓 1. Alumno Universitario
+          </button>
+          <button type="button" class="profile-tab" role="tab" id="tab-pro" aria-selected="false" data-profile="pro">
+            💼 2. Profesional
+          </button>
+          <button type="button" class="profile-tab" role="tab" id="tab-pivot" aria-selected="false" data-profile="pivot">
+            🔄 3. Cambio de Trayectoria
+          </button>
+        </div>
+      </nav>
+
+      <!-- Controles de Accesibilidad HCI y Transparencia de Datos -->
+      <div class="a11y-controls" role="region" aria-label="Herramientas de accesibilidad y privacidad">
+        <button type="button" class="btn-topbar" id="btn-font-size" aria-pressed="false" title="Alternar tamaño de fuente ampliado">
+          <span aria-hidden="true">A / A+</span> Tamaño texto
+        </button>
+        <button type="button" class="btn-topbar" id="btn-contrast" aria-pressed="false" title="Activar modo de alto contraste WCAG AAA">
+          ◑ Alto contraste
+        </button>
+        <button type="button" class="btn-topbar btn-privacy" id="btn-open-privacy">
+          🛡️ ¿Cómo usamos tus datos?
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Región de anuncios accesibles para lectores de pantalla -->
+  <div id="live-announcer" class="sr-only" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       2. ESPACIO DE TRABAJO ADAPTATIVO (3 COLUMNAS)
+       ======================================================================== -->
+  <main id="main-content" class="workspace">
+
+    <!-- COLUMNA IZQUIERDA: INFORMACIÓN PERSONAL, PARÁMETROS Y RUTA PRIORIZADA -->
+    <aside aria-label="Perfil del usuario y ruta de competencias">
+      <section class="card">
+        <div class="card-header-navy">
+          <h2>Tu Perfil y Contexto</h2>
+          <span class="card-header-meta">Editable en vivo</span>
+        </div>
+        <div class="card-body" id="profile-panel-body">
+          <!-- Renderizado dinámicamente por JS -->
+        </div>
+      </section>
+
+      <!-- Hallazgo #1: Priorización de competencias ("Empieza por aquí -> Luego esto") -->
+      <section class="card" aria-labelledby="roadmap-heading">
+        <div class="card-header-navy">
+          <h2 id="roadmap-heading">Ruta Priorizada de Competencias</h2>
+        </div>
+        <div class="card-body">
+          <p class="roadmap-intro">
+            Orden sugerido para evitar dispersión y maximizar tus requisitos previos:
+          </p>
+          <ol class="priority-roadmap" id="priority-roadmap-list">
+            <!-- Renderizado dinámicamente por JS -->
+          </ol>
+        </div>
+      </section>
+    </aside>
+
+    <!-- ZONA CENTRAL: EXPLORADOR DE PUESTOS / CERTIFICACIONES Y COMPARADOR -->
+    <section aria-label="Catálogo y comparador de oportunidades">
+      <div class="center-toolbar">
+        <div>
+          <h2 id="center-section-title" class="center-title">
+            Oportunidades Recomendadas
+          </h2>
+          <p id="center-section-subtitle" class="center-subtitle">
+            Filtra por tipo o selecciona hasta 3 opciones para comparar criterios clave.
+          </p>
+        </div>
+
+        <div class="view-toggles" role="group" aria-label="Filtros de catálogo">
+          <button type="button" class="btn-filter active" data-filter="all">Todos</button>
+          <button type="button" class="btn-filter" data-filter="job">Puestos de trabajo</button>
+          <button type="button" class="btn-filter" data-filter="cert">Certificaciones</button>
+          <button type="button" class="btn-secondary-navy" id="btn-toggle-compare">
+            ⚖️ Comparar (<span id="compare-count">2</span>/3)
+          </button>
+        </div>
+      </div>
+
+      <!-- Panel Comparador Multicriterio (Hallazgo #4) -->
+      <section class="card" id="compare-panel" aria-labelledby="compare-heading">
+        <div class="card-header-navy">
+          <h3 id="compare-heading">Comparador Multicriterio Lado a Lado</h3>
+          <button type="button" class="btn-topbar btn-compact" id="btn-hide-compare">
+            Ocultar tabla
+          </button>
+        </div>
+        <div class="card-body">
+          <p class="compare-desc">
+            Evalúa <strong>duración, modalidad, inversión, reconocimiento institucional, horarios</strong> y <strong>requisitos previos</strong> antes de decidir.
+          </p>
+          <div class="compare-wrapper" id="compare-table-container">
+            <!-- Tabla comparativa renderizada por JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Listado de Tarjetas de Puestos y Certificaciones -->
+      <div class="opportunities-grid" id="opportunities-container">
+        <!-- Tarjetas renderizadas dinámicamente por JS -->
+      </div>
+    </section>
+
+    <!-- COLUMNA DERECHA: IA DE ORIENTACIÓN EXPLICABLE + FLUJO DE INSCRIPCIÓN POR PASOS -->
+    <aside class="col-right" aria-label="Asistente de orientación e inscripción">
+
+      <!-- Módulo de IA Explicable específica del perfil -->
+      <section class="card" aria-labelledby="ai-assistant-heading">
+        <div class="card-header-navy">
+          <h2 id="ai-assistant-heading" class="card-title-sm">IA de Orientación</h2>
+          <span class="ai-badge-header">✨ Explicación visible</span>
+        </div>
+        <div class="card-body" id="ai-assistant-body">
+          <!-- Renderizado dinámicamente según el perfil activo -->
+        </div>
+      </section>
+
+      <!-- Hallazgo #3: Flujo de inscripción guiado por pasos -->
+      <section class="card" id="enrollment-card" aria-labelledby="enrollment-heading">
+        <div class="card-header-navy">
+          <h2 id="enrollment-heading" class="card-title-sm">Inscripción / Postulación Guiada</h2>
+        </div>
+        <div class="card-body" id="enrollment-stepper-body">
+          <!-- Stepper interactivo Paso X de Y renderizado por JS -->
+        </div>
+      </section>
+
+    </aside>
+  </main>
+
+  <!-- ========================================================================
+       3. MODAL DE TRANSPARENCIA Y PRIVACIDAD DE DATOS (HALLAZGO #7)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title">
+    <div class="modal-dialog">
+      <div class="card-header-navy">
+        <h2 id="privacy-modal-title">Transparencia y Control de tus Datos</h2>
+        <button type="button" class="btn-topbar" id="btn-close-privacy" aria-label="Cerrar ventana de transparencia">✕ Cerrar</button>
+      </div>
+      <div class="card-body">
+        <p class="modal-lead">
+          Sabemos que confiar tus datos académicos y laborales requiere claridad total. Aquí te explicamos en lenguaje directo cómo funciona esta plataforma:
+        </p>
+
+        <div class="privacy-grid">
+          <div class="privacy-item">
+            <h4>1. ¿Qué datos utilizamos?</h4>
+            <p>Únicamente los parámetros que seleccionas en tu perfil (ciclo/experiencia, área profesional, disponibilidad horaria y habilidades base).</p>
+          </div>
+          <div class="privacy-item">
+            <h4>2. ¿Quién los gestiona y dónde?</h4>
+            <p>Son administrados por la Dirección de Talento y Desarrollo Humano en servidores institucionales cifrados bajo normativa de protección de datos.</p>
+          </div>
+          <div class="privacy-item">
+            <h4>3. ¿Quién tiene acceso?</h4>
+            <p>Solo tú y el equipo asesor asignado cuando inicias formalmente una postulación. <strong>Nunca vendemos ni compartimos datos</strong> con terceros comerciales.</p>
+          </div>
+          <div class="privacy-item">
+            <h4>4. ¿Para qué propósito se usan?</h4>
+            <p>Para verificar requisitos previos antes de que inviertas tiempo o dinero, y para ordenar opciones compatibles con tus horarios.</p>
+          </div>
+        </div>
+
+        <label class="consent-switch" for="consent-ai-toggle">
+          <input type="checkbox" id="consent-ai-toggle" checked>
+          <span>
+            <strong>Autorizar recomendaciones personalizadas asistidas por IA</strong><br>
+            <small class="consent-note">Si desactivas esta opción, seguirás viendo todo el catálogo y el comparador sin sugerencias personalizadas.</small>
+          </span>
+        </label>
+
+        <div class="modal-footer-actions">
+          <button type="button" class="btn-cta-black" id="btn-save-privacy">Guardar preferencias y continuar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
