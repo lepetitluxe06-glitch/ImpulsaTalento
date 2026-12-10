@@ -1,0 +1,1085 @@
+/* ==========================================================================
+   1. VARIABLES DE DISEÑO Y PALETA 60-30-10 (WCAG AA/AAA)
+   - 60% Dominante: Blanco / Superficies limpias (#FFFFFF / #F8FAFC)
+   - 30% Secundario: Azul Navy (#0A2540 / #10375C)
+   - 10% Acento: Negro (#090A0C / #111111)
+   ========================================================================== */
+:root {
+  /* 60% Dominante */
+  --bg-page: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F1F5F9;
+
+  /* 30% Secundario (Navy) */
+  --navy-primary: #0A2540;
+  --navy-secondary: #10375C;
+  --navy-light: #E8F0F8;
+  --navy-border: #CBD5E1;
+
+  /* 10% Acento (Negro de alto contraste) */
+  --accent-black: #090A0C;
+  --accent-black-hover: #22262E;
+
+  /* Tipografía y Semántica */
+  --text-main: #0F172A;
+  --text-muted: #475569;
+  --text-on-navy: #FFFFFF;
+  --text-on-black: #FFFFFF;
+
+  /* Estados Semáforo (Accesibles y con íconos/texto) */
+  --status-ok-bg: #ECFDF5;
+  --status-ok-text: #065F46;
+  --status-ok-border: #6EE7B7;
+
+  --status-warn-bg: #FFFBEB;
+  --status-warn-text: #92400E;
+  --status-warn-border: #FCD34D;
+
+  --status-info-bg: #EFF6FF;
+  --status-info-text: #1E40AF;
+  --status-info-border: #93C5FD;
+
+  /* Escala Tipográfica y Espaciado Base */
+  --font-size-base: 16px;
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 3px rgba(10, 37, 64, 0.08);
+  --shadow-md: 0 4px 12px rgba(10, 37, 64, 0.12);
+  --focus-ring: 3px solid #090A0C;
+}
+
+/* Modo Escalado de Fuente (A+) */
+html.font-large {
+  --font-size-base: 19px;
+}
+
+/* Modo Alto Contraste (WCAG AAA Reforzado) */
+html.high-contrast {
+  --bg-page: #FFFFFF;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F3F4F6;
+  --navy-primary: #001B38;
+  --navy-secondary: #002B5B;
+  --navy-light: #E0ECFF;
+  --navy-border: #090A0C;
+  --text-main: #000000;
+  --text-muted: #1F2937;
+  --status-ok-bg: #D1FAE5;
+  --status-ok-text: #022C22;
+  --status-ok-border: #065F46;
+  --status-warn-bg: #FEF3C7;
+  --status-warn-text: #451A03;
+  --status-warn-border: #92400E;
+}
+
+/* ==========================================================================
+   2. RESET Y ESTILOS BASE
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: var(--font-size-base);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Foco de teclado altamente visible (Heurística HCI) */
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Enlace saltar al contenido para lectores de pantalla */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  background: var(--accent-black);
+  color: var(--text-on-black);
+  padding: 0.75rem 1rem;
+  z-index: 1000;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ==========================================================================
+   3. BARRA SUPERIOR (TOP BAR - 30% NAVY + CONTROLES HCI)
+   ========================================================================== */
+.topbar {
+  background-color: var(--navy-primary);
+  color: var(--text-on-navy);
+  padding: 0.85rem 1.5rem;
+  border-bottom: 3px solid var(--accent-black);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.topbar-inner {
+  max-width: 1520px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-logo {
+  width: 38px;
+  height: 38px;
+  background: var(--bg-surface);
+  color: var(--navy-primary);
+  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 1.1rem;
+  border: 2px solid var(--accent-black);
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.brand-sub {
+  display: block;
+  font-size: 0.78rem;
+  color: #CBD5E1;
+  font-weight: 400;
+}
+
+/* Selector segmentado de los 3 perfiles */
+.profile-switcher {
+  display: flex;
+  background: var(--navy-secondary);
+  padding: 0.3rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+
+.profile-tab {
+  background: transparent;
+  color: #E2E8F0;
+  border: 2px solid transparent;
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: all 0.15s ease;
+}
+
+.profile-tab:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+}
+
+.profile-tab[aria-selected="true"] {
+  background: var(--bg-surface);
+  color: var(--accent-black);
+  border-color: var(--accent-black);
+  font-weight: 800;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Controles de Accesibilidad y Privacidad */
+.a11y-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.btn-topbar {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  padding: 0.5rem 0.85rem;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.btn-topbar:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.btn-topbar[aria-pressed="true"] {
+  background: #FFFFFF;
+  color: var(--accent-black);
+  border-color: var(--accent-black);
+  font-weight: 800;
+}
+
+.btn-topbar.btn-compact {
+  min-height: 34px;
+  padding: 0.25rem 0.65rem;
+}
+
+.btn-privacy {
+  background: var(--accent-black);
+  color: #FFFFFF;
+  border: 1.5px solid #FFFFFF;
+}
+
+.btn-privacy:hover {
+  background: var(--accent-black-hover);
+}
+
+/* ==========================================================================
+   4. LAYOUT PRINCIPAL DE 3 COLUMNAS (DESKTOP)
+   ========================================================================== */
+.workspace {
+  max-width: 1520px;
+  margin: 1.5rem auto;
+  padding: 0 1.5rem 3rem;
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr) 370px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 1240px) {
+  .workspace {
+    grid-template-columns: 310px 1fr;
+  }
+  .col-right {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 860px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+  .col-right {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tarjetas Base (60% Blanco Dominante) */
+.card {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--navy-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+}
+
+.card-header-navy {
+  background: var(--navy-primary);
+  color: var(--text-on-navy);
+  padding: 0.9rem 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.card-header-navy h2,
+.card-header-navy h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.card-header-navy .card-title-sm {
+  font-size: 1rem;
+}
+
+.card-header-meta {
+  font-size: 0.78rem;
+  opacity: 0.9;
+}
+
+.card-body {
+  padding: 1.2rem;
+}
+
+/* ==========================================================================
+   5. COLUMNA IZQUIERDA: PERFIL, CONTEXTO Y RUTA PRIORIZADA (#1 HALLAZGO)
+   ========================================================================== */
+.user-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--navy-border);
+  margin-bottom: 1rem;
+}
+
+.avatar-circle {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--navy-secondary);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  border: 2px solid var(--accent-black);
+}
+
+.user-meta h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--text-main);
+}
+
+.user-role-tag {
+  display: inline-block;
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--navy-light);
+  color: var(--navy-primary);
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--navy-secondary);
+}
+
+.form-group {
+  margin-bottom: 0.95rem;
+}
+
+.form-group:last-child {
+  margin-bottom: 0;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--navy-primary);
+  margin-bottom: 0.3rem;
+}
+
+.form-control {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: var(--text-main);
+  background: var(--bg-surface);
+  border: 1.5px solid var(--navy-secondary);
+  border-radius: var(--radius-sm);
+  min-height: 42px;
+}
+
+.skills-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+}
+
+.chip {
+  background: var(--bg-subtle);
+  border: 1px solid var(--navy-border);
+  color: var(--text-main);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+}
+
+.roadmap-intro,
+.compare-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 0;
+}
+
+/* Hallazgo #1: Ruta ordenada de priorización ("Empieza por aquí -> Luego esto") */
+.priority-roadmap {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.roadmap-step {
+  position: relative;
+  padding-left: 1.75rem;
+  padding-bottom: 1.1rem;
+  border-left: 2.5px solid var(--navy-secondary);
+  margin-left: 0.65rem;
+}
+
+.roadmap-step:last-child {
+  border-left-color: transparent;
+  padding-bottom: 0;
+}
+
+.roadmap-step::before {
+  content: attr(data-step);
+  position: absolute;
+  left: -0.8rem;
+  top: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--accent-black);
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+.roadmap-badge {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--navy-primary);
+  background: var(--navy-light);
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  margin-bottom: 0.2rem;
+}
+
+.roadmap-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  margin: 0.1rem 0;
+}
+
+.roadmap-why {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* ==========================================================================
+   6. ZONA CENTRAL: EXPLORADOR, FILTROS, SEMÁFOROS Y COMPARADOR
+   ========================================================================== */
+.center-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  background: var(--bg-surface);
+  padding: 1rem 1.2rem;
+  border: 1.5px solid var(--navy-border);
+  border-radius: var(--radius-lg);
+  margin-bottom: 1.2rem;
+}
+
+.center-title {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--navy-primary);
+}
+
+.center-subtitle {
+  margin: 0.2rem 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.view-toggles {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.btn-filter {
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  border: 1.5px solid var(--navy-border);
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 42px;
+}
+
+.btn-filter.active {
+  background: var(--navy-primary);
+  color: #FFFFFF;
+  border-color: var(--navy-primary);
+}
+
+/* Tarjetas de Oportunidades (Puestos y Certificaciones) */
+.opportunities-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.opp-card {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--navy-border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease;
+}
+
+.opp-card:hover {
+  border-color: var(--navy-primary);
+}
+
+.opp-card.selected-compare {
+  border: 2.5px solid var(--accent-black);
+  background: #FAFCFF;
+}
+
+.opp-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.opp-type-tag {
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  background: var(--navy-primary);
+  color: #FFFFFF;
+  display: inline-block;
+  margin-bottom: 0.35rem;
+}
+
+.opp-type-tag.cert {
+  background: var(--navy-secondary);
+}
+
+.opp-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.opp-org {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-top: 0.15rem;
+}
+
+/* Hallazgo #2: Semáforo de validación previa de requisitos */
+.req-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  font-weight: 700;
+  border: 1.5px solid;
+}
+
+.req-badge.ok {
+  background: var(--status-ok-bg);
+  color: var(--status-ok-text);
+  border-color: var(--status-ok-border);
+}
+
+.req-badge.gap {
+  background: var(--status-warn-bg);
+  color: var(--status-warn-text);
+  border-color: var(--status-warn-border);
+}
+
+/* Cuadrícula de metadatos clave (Hallazgo #4 y #5: Horarios, inversión, etc.) */
+.opp-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 0.65rem;
+  background: var(--bg-subtle);
+  padding: 0.85rem;
+  border-radius: var(--radius-md);
+  margin: 0.85rem 0;
+  border: 1px solid var(--navy-border);
+}
+
+.meta-item {
+  font-size: 0.85rem;
+}
+
+.meta-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--navy-secondary);
+}
+
+.meta-value {
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+/* Hallazgo #5: Destacado de conciliación horaria */
+.schedule-highlight {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--navy-light);
+  color: var(--navy-primary);
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.83rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.req-detail-line {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: 0 0 0.75rem;
+}
+
+/* Explicación visible de IA en cada tarjeta */
+.ai-inline-reason {
+  background: var(--status-info-bg);
+  border-left: 4px solid var(--navy-primary);
+  padding: 0.65rem 0.85rem;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 0.86rem;
+  color: var(--text-main);
+  margin-bottom: 0.9rem;
+}
+
+.opp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--navy-border);
+}
+
+/* Botones CTA (10% Negro acento) */
+.btn-cta-black {
+  background: var(--accent-black);
+  color: var(--text-on-black);
+  border: 2px solid var(--accent-black);
+  padding: 0.6rem 1.15rem;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: background 0.15s ease;
+}
+
+.btn-cta-black:hover {
+  background: var(--accent-black-hover);
+}
+
+.btn-secondary-navy {
+  background: var(--bg-surface);
+  color: var(--navy-primary);
+  border: 1.5px solid var(--navy-primary);
+  padding: 0.55rem 0.95rem;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.btn-secondary-navy:hover {
+  background: var(--navy-light);
+}
+
+.btn-secondary-navy:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-full {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Hallazgo #4: Tabla Comparativa Multicriterio */
+.compare-wrapper {
+  overflow-x: auto;
+  margin-top: 0.5rem;
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  min-width: 640px;
+}
+
+.compare-table th,
+.compare-table td {
+  border: 1.5px solid var(--navy-border);
+  padding: 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.compare-table th {
+  background: var(--navy-primary);
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.compare-table th small {
+  font-weight: 400;
+  opacity: 0.9;
+}
+
+.compare-table tr:nth-child(even) td {
+  background: var(--bg-subtle);
+}
+
+.compare-criteria-col {
+  background: var(--navy-light) !important;
+  color: var(--navy-primary);
+  font-weight: 800;
+  width: 190px;
+}
+
+/* ==========================================================================
+   7. COLUMNA DERECHA: IA DE ORIENTACIÓN EXPLICABLE + STEPPER DE INSCRIPCIÓN
+   ========================================================================== */
+.ai-badge-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(255, 255, 255, 0.16);
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.ai-box-insight {
+  background: var(--navy-light);
+  border: 1.5px solid var(--navy-secondary);
+  border-radius: var(--radius-md);
+  padding: 0.95rem;
+  margin-bottom: 0.9rem;
+}
+
+.ai-insight-title {
+  color: var(--navy-primary);
+  font-size: 0.96rem;
+}
+
+.ai-insight-desc {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin: 0.25rem 0 0.6rem;
+}
+
+.ai-score-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.ai-score-bar {
+  height: 10px;
+  background: #CBD5E1;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 0.45rem 0;
+}
+
+.ai-score-fill {
+  height: 100%;
+  background: var(--navy-primary);
+  transition: width 0.3s ease;
+}
+
+.ai-detail-copy {
+  font-size: 0.86rem;
+  margin: 0.5rem 0;
+}
+
+.ai-transfer-list {
+  margin: 0.6rem 0 0;
+  padding-left: 1.15rem;
+  font-size: 0.86rem;
+}
+
+.ai-transfer-list li {
+  margin-bottom: 0.4rem;
+}
+
+.ai-disclaimer {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* Hallazgo #3: Stepper de Inscripción Guiado por Pasos */
+.stepper-progress {
+  margin-bottom: 1rem;
+}
+
+.stepper-header-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--navy-primary);
+  margin-bottom: 0.35rem;
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--navy-border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent-black);
+  transition: width 0.25s ease;
+}
+
+.stepper-step-title {
+  font-size: 0.98rem;
+  margin: 0 0 0.5rem;
+}
+
+.stepper-step-copy {
+  font-size: 0.85rem;
+  margin: 0 0 0.75rem;
+}
+
+.stepper-meta-note {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.stepper-skills-note {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-top: 0;
+}
+
+.stepper-summary-box {
+  background: var(--bg-subtle);
+  padding: 0.8rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  border: 1px solid var(--navy-border);
+}
+
+.stepper-back-note {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 0;
+}
+
+.stepper-gap-label {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+.stepper-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-top: 1.1rem;
+}
+
+.alert-box {
+  padding: 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  margin-bottom: 0.85rem;
+  border: 1.5px solid;
+}
+
+.alert-box.warn {
+  background: var(--status-warn-bg);
+  color: var(--status-warn-text);
+  border-color: var(--status-warn-border);
+}
+
+.alert-box.success {
+  background: var(--status-ok-bg);
+  color: var(--status-ok-text);
+  border-color: var(--status-ok-border);
+}
+
+/* ==========================================================================
+   8. MODAL DE TRANSPARENCIA Y PRIVACIDAD DE DATOS (HALLAZGO #7)
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(9, 10, 12, 0.72);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 500;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-dialog {
+  background: var(--bg-surface);
+  color: var(--text-main);
+  width: 100%;
+  max-width: 680px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: var(--radius-lg);
+  border: 3px solid var(--accent-black);
+  box-shadow: var(--shadow-md);
+}
+
+.modal-lead {
+  margin-top: 0;
+  font-size: 0.94rem;
+}
+
+.privacy-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+  margin: 1rem 0;
+}
+
+@media (max-width: 600px) {
+  .privacy-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.privacy-item {
+  background: var(--bg-subtle);
+  border: 1px solid var(--navy-border);
+  border-radius: var(--radius-md);
+  padding: 0.85rem;
+}
+
+.privacy-item h4 {
+  margin: 0 0 0.35rem;
+  color: var(--navy-primary);
+  font-size: 0.95rem;
+}
+
+.privacy-item p {
+  margin: 0;
+  font-size: 0.86rem;
+}
+
+.consent-switch {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  background: var(--navy-light);
+  padding: 0.85rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--navy-secondary);
+  margin-top: 0.75rem;
+  cursor: pointer;
+}
+
+.consent-switch input {
+  width: 20px;
+  height: 20px;
+  margin-top: 0.15rem;
+  accent-color: var(--accent-black);
+}
+
+.consent-note {
+  color: var(--text-muted);
+}
+
+.modal-footer-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.2rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
